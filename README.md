@@ -33,3 +33,15 @@
 記録の飲んだ日・在庫の購入日を共通の日付コンポーネントに変更。高さ48pxの表示枠に日付を表示し、その上に透明なネイティブ日付入力を重ねる方式です。値・日付選択・保存形式は従来通り。幅430px以下は日付欄を全幅にします。7.2からの更新用ZIPは index.html, style.css, app.js, stock.js, sw.js, version.json, README.md の7ファイルです。Worker・DB変更なし。ホーム画面アプリを削除しないでください。更新前にバックアップ。
 
 7.3検証: Chromium上の実際の入力グループとCSSで画面幅320/375/390/414/430/440/768pxを確認。両日付欄の高さ48px、親枠内への収まり、隣接入力欄との非重複、入力・消去時の日付表示の同期を確認。iPhone実機のネイティブピッカー操作・全アプリの統合動作は未検証。
+
+## Version 8.0 — ワイン産地マップ
+
+7.3をベースに追加。ホームの「ワイン産地マップ」からアクセス。フッター5項目、日付欄の修正、AI、学習、在庫を維持。Supabaseは不要。Worker 7.0は変更不要。
+
+- 13か国・33の代表産地。世界地図は国の代表点、国選択後は産地の代表地点を表示（境界ではありません）。
+- 記録の country / region を正規化して照合。ブルゴーニュ＋シャブリはシャブリを優先。曖昧な一致、対象外、未入力は未照合に表示。記録自体は変更しません。親産地と子産地は重複集計しません。
+- 国・記録有無の絞り込み、産地ごとの品種・気候・土壌・味わいの概要、対応する記録へのリンク、地図番号クイズ（学習履歴の集計とは独立）を追加。地図はオフラインで利用可能（キャッシュ完了後）。
+- 地図データ：Natural Earth 1:110m（Public Domain） https://www.naturalearthdata.com/about/terms-of-use/ 。代表地点は概略位置で、正式な産地範囲を表しません。学習情報は代表傾向で、個々のワインに当てはまる保証はありません。
+- 参考：米国議会図書館 https://guides.loc.gov/food-wine-cafe-culture-paris-france/regions 、Decanter https://www.decanter.com/wine/wine-regions/ 、New Zealand Wine https://www.nzwine.com/en/regions/ 、Tourism Australia https://www.australia.com/en-us/things-to-do/food-and-drinks/australias-best-wineries.html 。
+
+更新：先にJSONバックアップを保存。更新用ZIPの中身（index.html, app.js, style.css, sw.js, version.json, map.js, map-land.js, README.md）をリポジトリ直下にアップロード。GitHub Actions成功後、version.json が8.0になったことを確認し、ホーム→設定→更新確認→再起動。旧版の IndexedDB を維持します。
