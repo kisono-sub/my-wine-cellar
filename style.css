@@ -14,17 +14,27 @@
 
 #stockForm .stock-photo-grid{grid-template-columns:repeat(2,minmax(0,140px));margin-bottom:16px}#stockLabelResult{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}#stockLabelStatus{overflow-wrap:anywhere;white-space:pre-wrap}#stockLabelResult .primary{margin-top:12px}#stockForm .editorActions{background:var(--paper)}
 
-/* Version 7.2: home shortcuts and mobile date control */
+/* Version 7.2: home shortcuts */
 .bottom button{width:min(20%,150px);min-width:0;font-size:12px;padding-inline:4px}
 .home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0 20px}
 .home-shortcut{display:flex;align-items:center;gap:9px;min-width:0;min-height:72px;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:12px 10px}
 .home-shortcut svg{width:23px;height:23px;flex:0 0 23px;fill:none;stroke:var(--wine);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .home-shortcut-copy{display:grid;gap:3px;flex:1;min-width:0;overflow-wrap:anywhere}.home-shortcut-copy strong{font-size:14px}.home-shortcut-copy small{font-size:11px;color:var(--muted);line-height:1.45}.home-shortcut-arrow{color:var(--wine);font-size:20px;flex:none}.home-shortcut:focus-visible,.home-back:focus-visible{outline:2px solid #ac7685;outline-offset:2px}.home-back{min-height:44px;margin:0 0 8px}
-#wineForm .tasting-basics{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-#wineForm .tasting-basics>label{min-width:0;max-width:100%}
-#wineForm .tasting-basics select,#wineForm .tasting-basics input[type=date]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:48px;min-height:48px;margin-top:5px;font-size:16px;line-height:normal}
-#wineForm .tasting-basics input[type=date]{padding:10px 8px;text-align:left}
-#wineForm input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
-#wineForm input[type=date]::-webkit-datetime-edit{min-width:0;padding:0}
-@media(max-width:390px){#wineForm .tasting-basics{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:350px){.home-shortcuts{grid-template-columns:minmax(0,1fr)}}
+
+/* 7.3: date fields — stable visible box, native date input overlaid for selection. */
+#wineForm .fields,#stockForm .fields{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#wineForm .fields>label,#stockForm .fields>label{min-width:0;max-width:100%}
+#wineForm .fields input:not([type=file]):not([type=checkbox]),#stockForm .fields input:not([type=file]):not([type=checkbox]),#wineForm .fields select,#stockForm .fields select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:48px;min-height:48px;line-height:normal}
+.date-control{display:block;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:48px;margin-top:5px;border:1px solid #dcd2c8;border-radius:10px;background:#fff;color:var(--ink)}
+.date-display{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 11px;font-size:16px;font-weight:400;line-height:1;pointer-events:none}
+.date-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.date-display svg{flex:0 0 18px;color:var(--muted)}
+.date-control:focus-within{outline:2px solid #ac7685;outline-offset:1px}
+#wineForm .fields .date-control input[type=date],#stockForm .fields .date-control input[type=date]{-webkit-appearance:none;appearance:none;position:absolute;inset:0;z-index:1;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:100%;min-height:0;max-height:100%;margin:0;padding:0;border:0;border-radius:0;opacity:0;font-size:16px;line-height:normal;cursor:pointer}
+.date-control input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.date-control input[type=date]::-webkit-date-and-time-value{min-width:0;margin:0}
+.date-control input[type=date]::-webkit-datetime-edit{min-width:0;padding:0}
+/* Date rows are full width on narrow phones, leaving ample space for native selection. */
+@media(max-width:430px){#wineForm .tasting-basics{grid-template-columns:minmax(0,1fr)}#stockForm .fields>label.date-field{grid-column:1/-1}}
+@media(max-width:350px){#wineForm .fields,#stockForm .fields{grid-template-columns:minmax(0,1fr)}}
