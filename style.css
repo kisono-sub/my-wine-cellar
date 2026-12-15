@@ -4,3 +4,5 @@
 
 /* Version 2.0 */
 .ai-panel{border-color:#d9b9be;background:linear-gradient(145deg,#fffdf9,#f7edef)}.ai-panel h3{margin-top:3px}.ai-panel #aiResult{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}.ai-option{display:flex;flex-direction:row;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);margin:0}.ai-option input[type=checkbox]{width:21px;height:21px;flex:0 0 21px;margin:3px 0 0;accent-color:var(--wine)}.ai-option-info{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}.ai-option-info small{color:var(--muted);font-weight:400}.ai-note{padding:10px 0;overflow-wrap:anywhere}.ai-note p{white-space:pre-wrap;margin:4px 0 0;font-size:14px}.ai-saved{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}.ai-saved summary{cursor:pointer;font-weight:650;color:var(--wine)}#aiStatus,#aiConfigStatus{overflow-wrap:anywhere;white-space:pre-wrap}#aiResult .primary{margin-top:12px}
+
+#somResult,#somSaved{margin-top:14px}.ai-note p{white-space:pre-wrap;overflow-wrap:anywhere}#sommelierPanel .ai-note{margin:10px 0}
