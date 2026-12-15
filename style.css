@@ -7,7 +7,24 @@
 
 #somResult,#somSaved{margin-top:14px}.ai-note p{white-space:pre-wrap;overflow-wrap:anywhere}#sommelierPanel .ai-note{margin:10px 0}
 /* Version 4.0: Wine Academy */
-.bottom button{width:min(16.6667%,125px)}
+
 .quiz-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.quiz-stat{background:#f6f0ec;border-radius:12px;padding:10px 8px;display:grid;gap:4px}.quiz-stat small{font-size:11px;color:var(--muted)}.quiz-stat strong{font-size:19px;color:var(--wine);overflow-wrap:anywhere}.quiz-category{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;margin:12px 0;font-size:13px}.quiz-category progress{grid-column:1/-1}#quiz progress{width:100%;height:8px;accent-color:var(--wine)}.quiz-question{font-size:20px;line-height:1.55;margin:16px 0}.quiz-options{display:grid;gap:10px;margin:14px 0}.quiz-option{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;padding:14px;font:inherit;line-height:1.5;min-height:48px;color:inherit;overflow-wrap:anywhere}.quiz-option:disabled{opacity:1;cursor:default}.quiz-option.quiz-correct{background:#e9f4e9;border-color:#54805c;color:#234f30}.quiz-option.quiz-incorrect{background:#fbeceb;border-color:#b26263;color:#8b3437}.quiz-feedback,.quiz-review{background:#f6f0ec;border-radius:12px;padding:12px;margin:12px 0;overflow-wrap:anywhere}.quiz-feedback p,.quiz-review p{margin:8px 0 0;font-size:14px;line-height:1.6}#quizPlay .primary,#quizPlay .secondary{margin-top:10px}
 
-.bottom button{width:min(14.2857%,125px);min-width:0;font-size:10px;padding-inline:2px}.stock-head{display:flex;gap:12px;align-items:flex-start}.stock-thumb{width:76px;height:104px;object-fit:contain;border-radius:8px;background:#f3eee8;cursor:zoom-in}.stock-info{flex:1;min-width:0;overflow-wrap:anywhere}.stock-info h3{margin-bottom:4px}.stock-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.stock-actions button{flex:1 1 auto}.stock-card p{white-space:pre-wrap}.stats strong#stockValue{font-size:clamp(13px,3.8vw,24px);overflow-wrap:anywhere}#stockForm[hidden],#stockQtyWrap[hidden],#stockConsumeHint[hidden]{display:none!important}
+.stock-head{display:flex;gap:12px;align-items:flex-start}.stock-thumb{width:76px;height:104px;object-fit:contain;border-radius:8px;background:#f3eee8;cursor:zoom-in}.stock-info{flex:1;min-width:0;overflow-wrap:anywhere}.stock-info h3{margin-bottom:4px}.stock-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.stock-actions button{flex:1 1 auto}.stock-card p{white-space:pre-wrap}.stats strong#stockValue{font-size:clamp(13px,3.8vw,24px);overflow-wrap:anywhere}#stockForm[hidden],#stockQtyWrap[hidden],#stockConsumeHint[hidden]{display:none!important}
+
+#stockForm .stock-photo-grid{grid-template-columns:repeat(2,minmax(0,140px));margin-bottom:16px}#stockLabelResult{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}#stockLabelStatus{overflow-wrap:anywhere;white-space:pre-wrap}#stockLabelResult .primary{margin-top:12px}#stockForm .editorActions{background:var(--paper)}
+
+/* Version 7.2: home shortcuts and mobile date control */
+.bottom button{width:min(20%,150px);min-width:0;font-size:12px;padding-inline:4px}
+.home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0 20px}
+.home-shortcut{display:flex;align-items:center;gap:9px;min-width:0;min-height:72px;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:12px 10px}
+.home-shortcut svg{width:23px;height:23px;flex:0 0 23px;fill:none;stroke:var(--wine);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.home-shortcut-copy{display:grid;gap:3px;flex:1;min-width:0;overflow-wrap:anywhere}.home-shortcut-copy strong{font-size:14px}.home-shortcut-copy small{font-size:11px;color:var(--muted);line-height:1.45}.home-shortcut-arrow{color:var(--wine);font-size:20px;flex:none}.home-shortcut:focus-visible,.home-back:focus-visible{outline:2px solid #ac7685;outline-offset:2px}.home-back{min-height:44px;margin:0 0 8px}
+#wineForm .tasting-basics{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#wineForm .tasting-basics>label{min-width:0;max-width:100%}
+#wineForm .tasting-basics select,#wineForm .tasting-basics input[type=date]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:48px;min-height:48px;margin-top:5px;font-size:16px;line-height:normal}
+#wineForm .tasting-basics input[type=date]{padding:10px 8px;text-align:left}
+#wineForm input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
+#wineForm input[type=date]::-webkit-datetime-edit{min-width:0;padding:0}
+@media(max-width:390px){#wineForm .tasting-basics{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){.home-shortcuts{grid-template-columns:minmax(0,1fr)}}
